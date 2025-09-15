@@ -45,11 +45,11 @@ face-attendance/
 git clone https://github.com/PriyanshuGupta04/Face-Recognition-Attendance-System.git
 cd Face-Recognition-Attendance-System
 ```
-###2️⃣ Install Dependencies
+2️⃣ Install Dependencies
 ```bash
 npm install
 ```
-###3️⃣ Run Development Server
+3️⃣ Run Development Server
 ```bash
 npm run dev
 ```
