@@ -1,0 +1,15 @@
+{
+  "name": "face-attendance",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^11.6.1"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

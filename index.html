@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Recognition Attendance System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body class="antialiased text-gray-800">
+  <!-- Enhanced Floating SVG background -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <svg width="100vw" height="100vh" viewBox="0 0 1920 1080" class="w-full h-full opacity-40" xmlns="http://www.w3.org/2000/svg">
+      <!-- Floating Face -->
+      <g class="animate-[float1_12s_ease-in-out_infinite]">
+        <circle cx="300" cy="200" r="90" fill="url(#faceGradient)"/>
+        <ellipse cx="300" cy="200" rx="60" ry="80" fill="white" opacity="0.15"/>
+        <circle cx="270" cy="180" r="12" fill="#3b82f6"/>
+        <circle cx="330" cy="180" r="12" fill="#3b82f6"/>
+        <path d="M270 230 Q300 260 330 230" stroke="#f472b6" stroke-width="7" fill="none"/>
+      </g>
+      <!-- Floating Checkmark -->
+      <g class="animate-[float2_14s_ease-in-out_infinite]">
+        <circle cx="1600" cy="300" r="70" fill="url(#checkGradient)"/>
+        <path d="M1570 300 l 30 30 l 50 -50" stroke="#22c55e" stroke-width="12" fill="none"/>
+      </g>
+      <!-- Floating Clock -->
+      <g class="animate-[float3_16s_ease-in-out_infinite]">
+        <circle cx="1200" cy="900" r="80" fill="url(#clockGradient)"/>
+        <circle cx="1200" cy="900" r="56" fill="white" opacity="0.15"/>
+        <line x1="1200" y1="900" x2="1200" y2="820" stroke="#6366f1" stroke-width="10"/>
+        <line x1="1200" y1="900" x2="1260" y2="900" stroke="#6366f1" stroke-width="10"/>
+      </g>
+      <!-- More floating icons for depth -->
+      <g class="animate-[float4_18s_ease-in-out_infinite]">
+        <circle cx="400" cy="900" r="50" fill="url(#faceGradient)"/>
+        <ellipse cx="400" cy="900" rx="30" ry="40" fill="white" opacity="0.1"/>
+      </g>
+      <g class="animate-[float5_20s_ease-in-out_infinite]">
+        <circle cx="1700" cy="900" r="40" fill="url(#checkGradient)"/>
+      </g>
+      <defs>
+        <radialGradient id="faceGradient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f472b6"/>
+          <stop offset="100%" stop-color="#3b82f6"/>
+        </radialGradient>
+        <radialGradient id="checkGradient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22c55e"/>
+          <stop offset="100%" stop-color="#f472b6"/>
+        </radialGradient>
+        <radialGradient id="clockGradient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#6366f1"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </radialGradient>
+      </defs>
+    </svg>
+    <style>
+      @keyframes float1 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-40px);} }
+      @keyframes float2 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(60px);} }
+      @keyframes float3 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-30px);} }
+      @keyframes float4 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(50px);} }
+      @keyframes float5 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-60px);} }
+      .animate-\[float1_12s_ease-in-out_infinite\]{animation:float1 12s ease-in-out infinite;}
+      .animate-\[float2_14s_ease-in-out_infinite\]{animation:float2 14s ease-in-out infinite;}
+      .animate-\[float3_16s_ease-in-out_infinite\]{animation:float3 16s ease-in-out infinite;}
+      .animate-\[float4_18s_ease-in-out_infinite\]{animation:float4 18s ease-in-out infinite;}
+      .animate-\[float5_20s_ease-in-out_infinite\]{animation:float5 20s ease-in-out infinite;}
+    </style>
+  </div>
+  <div class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-sky-100 via-pink-100 to-indigo-200 p-4">
+    <h1 class="text-4xl font-extrabold mb-6 bg-gradient-to-r from-indigo-700 via-pink-500 to-sky-500 bg-clip-text text-transparent drop-shadow-lg transition-all duration-300 hover:scale-105">Face Recognition <span class="animate-pulse text-pink-500">Attendance</span> <span class="text-sky-500">System</span></h1>
+    <div class="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+      <!-- Registration Panel -->
+      <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center transition-transform duration-300 hover:scale-105 hover:shadow-2xl border-2 border-transparent hover:border-pink-400">
+        <h2 class="text-xl font-bold mb-4 bg-gradient-to-r from-indigo-600 via-pink-500 to-sky-600 bg-clip-text text-transparent">Register <span class="text-pink-500">Face</span></h2>
+        <video id="register-video" autoplay muted playsinline width="240" height="180" class="rounded-lg border-2 border-indigo-200 mb-3 shadow-md transition-all duration-300 hover:border-pink-400"></video>
+        <input id="name" type="text" placeholder="Enter name" class="mb-2 px-3 py-2 border-2 border-sky-200 rounded w-full focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all duration-300" />
+        <button id="register-button" class="bg-gradient-to-r from-indigo-500 via-pink-500 to-sky-500 hover:from-pink-500 hover:to-indigo-500 text-white px-4 py-2 rounded font-bold shadow transition-all duration-300 hover:scale-105 hover:shadow-xl">Register</button>
+      </div>
+      <!-- Attendance Panel -->
+      <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center transition-transform duration-300 hover:scale-105 hover:shadow-2xl border-2 border-transparent hover:border-sky-400">
+        <h2 class="text-xl font-bold mb-4 bg-gradient-to-r from-sky-600 via-indigo-500 to-pink-500 bg-clip-text text-transparent">Mark <span class="text-sky-500">Attendance</span></h2>
+        <video id="attendance-video" autoplay muted playsinline width="240" height="180" class="rounded-lg border-2 border-sky-200 mb-3 shadow-md transition-all duration-300 hover:border-indigo-400"></video>
+        <canvas id="attendance-canvas" width="240" height="180" class="absolute top-0 left-0 pointer-events-none"></canvas>
+        <button id="attendance-button" class="bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 hover:from-pink-500 hover:to-sky-500 text-white px-4 py-2 rounded font-bold shadow transition-all duration-300 hover:scale-105 hover:shadow-xl mb-2">Toggle Attendance</button>
+        <div id="attendance-status" class="text-gray-500 text-sm transition-colors duration-300">Status: <span class="font-bold text-indigo-500">Inactive</span></div>
+      </div>
+    </div>
+    <!-- Attendance Log -->
+    <div class="w-full max-w-2xl bg-white rounded-xl shadow p-6 mb-8 border-2 border-indigo-100 hover:border-pink-300 transition-all duration-300">
+      <h2 class="text-lg font-extrabold mb-3 bg-gradient-to-r from-indigo-700 via-pink-500 to-sky-500 bg-clip-text text-transparent">Attendance <span class="text-sky-500">Log</span></h2>
+      <div id="attendance-log"></div>
+    </div>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded text-white text-center z-50 shadow-lg bg-gradient-to-r from-pink-500 via-indigo-500 to-sky-500 transition-all duration-300" style="display:none;"></div>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-40 flex-col items-center justify-center z-50 hidden" style="display:none;">
+      <div class="flex flex-col items-center justify-center h-full">
+        <div class="loader mb-4 border-4 border-pink-200 border-t-indigo-600 rounded-full w-12 h-12 animate-spin"></div>
+        <div id="loading-status" class="text-white text-lg font-bold bg-gradient-to-r from-pink-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">Loading...</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
